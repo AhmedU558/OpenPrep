@@ -691,6 +691,15 @@ import { questions as bIntl686 } from '../content/bank/international/batch-intl-
 import { questions as bIntl687 } from '../content/bank/international/batch-intl-687';
 import { questions as bIntl688 } from '../content/bank/international/batch-intl-688';
 import { questions as bIntl689 } from '../content/bank/international/batch-intl-689';
+import { questions as bIntl690 } from '../content/bank/international/batch-intl-690';
+import { questions as bIntl691 } from '../content/bank/international/batch-intl-691';
+import { questions as bIntl692 } from '../content/bank/international/batch-intl-692';
+import { questions as bIntl693 } from '../content/bank/international/batch-intl-693';
+import { questions as bIntl694 } from '../content/bank/international/batch-intl-694';
+import { questions as bIntl695 } from '../content/bank/international/batch-intl-695';
+import { questions as bIntl696 } from '../content/bank/international/batch-intl-696';
+import { questions as bIntl697 } from '../content/bank/international/batch-intl-697';
+import { questions as bIntl698 } from '../content/bank/international/batch-intl-698';
 import { questions as b1 } from '../content/bank/batch-01';
 import type { QuestionContent } from '../src/lib/validation/content';
 
@@ -865,6 +874,9 @@ const allQuestions: QuestionContent[] = [
   ...bIntl681, ...bIntl682, ...bIntl683,
   ...bIntl684, ...bIntl685, ...bIntl686,
   ...bIntl687, ...bIntl688, ...bIntl689,
+  ...bIntl690, ...bIntl691, ...bIntl692,
+  ...bIntl693, ...bIntl694, ...bIntl695,
+  ...bIntl696, ...bIntl697, ...bIntl698,
 ];
 const dir = 'content/bank/international';
 
@@ -1564,6 +1576,15 @@ async function main() {
   { name: 'batch-intl-687', data: bIntl687 },
   { name: 'batch-intl-688', data: bIntl688 },
   { name: 'batch-intl-689', data: bIntl689 },
+  { name: 'batch-intl-690', data: bIntl690 },
+  { name: 'batch-intl-691', data: bIntl691 },
+  { name: 'batch-intl-692', data: bIntl692 },
+  { name: 'batch-intl-693', data: bIntl693 },
+  { name: 'batch-intl-694', data: bIntl694 },
+  { name: 'batch-intl-695', data: bIntl695 },
+  { name: 'batch-intl-696', data: bIntl696 },
+  { name: 'batch-intl-697', data: bIntl697 },
+  { name: 'batch-intl-698', data: bIntl698 },
   ];
 
   const allErrors: Array<{ batch: string; message: string; [key: string]: unknown }> = [];

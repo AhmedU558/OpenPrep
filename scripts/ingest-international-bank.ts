@@ -697,6 +697,15 @@ import { questions as bIntl686 } from '../content/bank/international/batch-intl-
 import { questions as bIntl687 } from '../content/bank/international/batch-intl-687';
 import { questions as bIntl688 } from '../content/bank/international/batch-intl-688';
 import { questions as bIntl689 } from '../content/bank/international/batch-intl-689';
+import { questions as bIntl690 } from '../content/bank/international/batch-intl-690';
+import { questions as bIntl691 } from '../content/bank/international/batch-intl-691';
+import { questions as bIntl692 } from '../content/bank/international/batch-intl-692';
+import { questions as bIntl693 } from '../content/bank/international/batch-intl-693';
+import { questions as bIntl694 } from '../content/bank/international/batch-intl-694';
+import { questions as bIntl695 } from '../content/bank/international/batch-intl-695';
+import { questions as bIntl696 } from '../content/bank/international/batch-intl-696';
+import { questions as bIntl697 } from '../content/bank/international/batch-intl-697';
+import { questions as bIntl698 } from '../content/bank/international/batch-intl-698';
 import type { QuestionContent } from '../src/lib/validation/content';
 
 const ALL_INTL_QUESTIONS: QuestionContent[] = [
@@ -870,6 +879,9 @@ const ALL_INTL_QUESTIONS: QuestionContent[] = [
   ...bIntl681, ...bIntl682, ...bIntl683,
   ...bIntl684, ...bIntl685, ...bIntl686,
   ...bIntl687, ...bIntl688, ...bIntl689,
+  ...bIntl690, ...bIntl691, ...bIntl692,
+  ...bIntl693, ...bIntl694, ...bIntl695,
+  ...bIntl696, ...bIntl697, ...bIntl698,
 ];
 
 interface IngestOptions {
