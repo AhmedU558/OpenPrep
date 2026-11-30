@@ -699,6 +699,15 @@ import { questions as bIntl695 } from '../../content/bank/international/batch-in
 import { questions as bIntl696 } from '../../content/bank/international/batch-intl-696';
 import { questions as bIntl697 } from '../../content/bank/international/batch-intl-697';
 import { questions as bIntl698 } from '../../content/bank/international/batch-intl-698';
+import { questions as bIntl699 } from '../../content/bank/international/batch-intl-699';
+import { questions as bIntl700 } from '../../content/bank/international/batch-intl-700';
+import { questions as bIntl701 } from '../../content/bank/international/batch-intl-701';
+import { questions as bIntl702 } from '../../content/bank/international/batch-intl-702';
+import { questions as bIntl703 } from '../../content/bank/international/batch-intl-703';
+import { questions as bIntl704 } from '../../content/bank/international/batch-intl-704';
+import { questions as bIntl705 } from '../../content/bank/international/batch-intl-705';
+import { questions as bIntl706 } from '../../content/bank/international/batch-intl-706';
+import { questions as bIntl707 } from '../../content/bank/international/batch-intl-707';
 import { questions as b1 } from '../../content/bank/batch-01';
 
 describe('international question bank expansion', () => {
@@ -875,12 +884,15 @@ describe('international question bank expansion', () => {
   ...bIntl687, ...bIntl688, ...bIntl689,
   ...bIntl690, ...bIntl691, ...bIntl692,
   ...bIntl693, ...bIntl694, ...bIntl695,
-  ...bIntl696, ...bIntl697, ...bIntl698
+  ...bIntl696, ...bIntl697, ...bIntl698,
+  ...bIntl699, ...bIntl700, ...bIntl701,
+  ...bIntl702, ...bIntl703, ...bIntl704,
+  ...bIntl705, ...bIntl706, ...bIntl707
   ];
 
-  it('contains 68972 comprehensive original questions across all target exams', () => {
-    expect(allIntl).toHaveLength(68972);
-    expect(new Set(allIntl.map((q) => q.code)).size).toBe(68972);
+  it('contains 69872 comprehensive original questions across all target exams', () => {
+    expect(allIntl).toHaveLength(69872);
+    expect(new Set(allIntl.map((q) => q.code)).size).toBe(69872);
 
     const exams = new Set(allIntl.map((q) => q.exam));
     expect(exams).toContain('Step 1');
