@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { choices, register, testDb } from './helpers';
 
-test('authored bank: subject/topic filters, practice, distractors, references and disclosure', async ({ page }) => {
+test('authored bank: subject filter, search, practice, distractors, references and disclosure', async ({ page }) => {
   await register(page);
   const db = testDb();
   const q = await db.question.findUniqueOrThrow({ where: { code: 'op26-0001' }, include: { options: { orderBy: { position: 'asc' } } } });
   await db.$disconnect();
   await page.goto('/questions');
   await page.getByRole('group', { name: 'Subject', exact: true }).getByText('Anatomy', { exact: true }).click();
-  await page.getByRole('group', { name: 'Topic', exact: true }).getByText('Anatomy / Axillary nerve', { exact: true }).click();
+  await page.getByLabel('Search', { exact: true }).fill('climber');
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('1 question match.', { exact: false })).toBeVisible();
   await expect(page.getByText('op26-0001')).toBeVisible();
@@ -27,7 +27,7 @@ test('authored bank: subject/topic filters, practice, distractors, references an
   await page.getByRole('button', { name: '+ Notebook from selection' }).click();
   await expect(page.getByText(/Added to your notebook/)).toBeVisible();
   await page.goto('/create');
-  await page.getByLabel('Topic', {exact:true}).selectOption(q.topicId!);
+  await page.getByLabel(/^Keyword/).fill('climber');
   await page.getByLabel('Questions per block').fill('1');
   await page.getByText('All questions', {exact:false}).first().click();
   await page.getByRole('button', {name:'Generate test'}).click();
@@ -40,9 +40,7 @@ test('expansion: difficulty-four topic is usable with scoring, rationale, notes 
   const db=testDb();
   const q=await db.question.findUniqueOrThrow({where:{code:'op26x-0715'},include:{options:true}});
   await db.$disconnect();
-  await page.goto('/questions?difficulty=4');
-  await page.getByRole('group',{name:'Topic',exact:true}).getByText('Biostatistics / Noninferiority interpretation',{exact:true}).click();
-  await page.getByRole('button',{name:'Apply',exact:true}).click();
+  await page.goto(`/questions?difficulty=4&topic=${q.topicId}`);
   await expect(page.getByText('1 question match.',{exact:false})).toBeVisible();
   await expect(page.getByText('Difficulty 4/5',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Practice',exact:true}).click();

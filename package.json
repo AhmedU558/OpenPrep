@@ -79,6 +79,8 @@
     "@prisma/engines@7.10.1": true
   },
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "11.0.1"
+    "minimatch@>=7.0.0 <11.0.25": "11.0.31",
+    "effect": "3.22.6",
+    "mysql2": "3.27.0"
   }
 }

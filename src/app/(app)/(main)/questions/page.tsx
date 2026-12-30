@@ -78,7 +78,7 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
         })}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_1fr]">
         <aside className="space-y-4">
           <form method="get" className="space-y-4 rounded-xl border border-line bg-surface p-4">
             <div>
@@ -153,9 +153,10 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
                         {r.imageUrl && <Badge tone="brand">Exhibit</Badge>}
                         <Badge tone={status === 'Correct' ? 'ok' : status === 'Incorrect' ? 'bad' : 'neutral'}>{status}</Badge>
                         {r.type === 'MULTIPLE' && <Badge tone="warn">Select all</Badge>}
+                        {r.source.includes('AI-authored') && <Badge tone="warn">AI-authored · medically unreviewed</Badge>}
                         <span className="text-muted">Difficulty {r.difficulty}/5</span>
                       </div>
-                      <p className="mt-2 line-clamp-3 text-[15px]">{plain(r.stemMd)}</p>
+                      <p className="mt-2 line-clamp-3 break-words text-[15px]">{plain(r.stemMd)}</p>
                       <QuestionRowActions questionId={r.id} bookmarked={(r.bookmarks?.length ?? 0) > 0} collections={collections.map((c) => ({ id: c.id, name: c.name }))} />
                     </Card>
                   </li>

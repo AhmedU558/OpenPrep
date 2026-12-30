@@ -52,7 +52,8 @@ describe('bank import and learning integration on isolated test database', () =>
     const result = await listQuestions(user.id,filter,1);
     expect(result.rows.map(q => q.id)).toEqual([target.id]);
     const fx = await facets({status:'PUBLISHED'});
-    expect(fx.topics.find(t => t.id === target.topicId)?.count).toBe(1);
+    expect(fx.subjects.find(s => s.id === target.subjectId)?.count).toBe(await db.question.count({where:{status:'PUBLISHED',subjectId:target.subjectId}}));
+    expect(fx.topics).toEqual([]); // 48k+ topics are left out of the lists on purpose; filtering by topic id is checked above
     const id = await createSession(user.id,{...filter,mode:'TUTOR',count:10});
     expect((await db.sessionItem.findMany({where:{sessionId:id}})).map(i => i.questionId)).toEqual([target.id]);
   });
